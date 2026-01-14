@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Tracker - Colleges</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Navbar -->
+        <nav class="mobile-navbar">
+            <div class="mobile-navbar-header">
+                <div class="mobile-navbar-title">🎯 Placement Tracker</div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <a href="index.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="mobile-nav-item active">
+                    <span class="mobile-nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Placement Tracker</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <span class="nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="nav-item active">
+                    <span class="nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="nav-item">
+                    <span class="nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Colleges</h1>
+                <div class="header-actions">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search colleges...">
+                    <button class="btn btn-primary" onclick="openCollegeModal()">
+                        <span>➕</span> Add College
+                    </button>
+                </div>
+            </header>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>College ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Affiliated To</th>
+                            <th>Established Year</th>
+                            <th>Location</th>
+                            <th>Departments</th>
+                            <th>Total Students</th>
+                        </tr>
+                    </thead>
+                    <tbody id="collegesTableBody">
+                        <tr>
+                            <td colspan="8" class="loading-row">Loading colleges...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- College Modal -->
+    <div id="collegeModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add College</h2>
+                <button class="modal-close" onclick="closeCollegeModal()">&times;</button>
+            </div>
+            <form id="collegeForm" onsubmit="handleCollegeSubmit(event)">
+                <div class="form-group">
+                    <label for="collegeName">Name *</label>
+                    <input type="text" id="collegeName" required>
+                </div>
+                <div class="form-group">
+                    <label for="collegeType">Type *</label>
+                    <input type="text" id="collegeType" required placeholder="e.g., Private, Public">
+                </div>
+                <div class="form-group">
+                    <label for="collegeAffiliated">Affiliated To *</label>
+                    <input type="text" id="collegeAffiliated" required>
+                </div>
+                <div class="form-group">
+                    <label for="collegeEstablished">Established Year *</label>
+                    <input type="number" id="collegeEstablished" required min="1800" max="2100">
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <div class="form-row">
+                        <input type="text" id="collegeCity" placeholder="City" required>
+                        <input type="text" id="collegeState" placeholder="State" required>
+                    </div>
+                    <div class="form-row" style="margin-top: 0.5rem;">
+                        <input type="text" id="collegeCountry" placeholder="Country" required>
+                        <input type="text" id="collegePincode" placeholder="Pincode" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="collegeDepartments">Departments * (comma-separated)</label>
+                    <input type="text" id="collegeDepartments" required placeholder="e.g., CSE, IT, ECE">
+                </div>
+                <div class="form-group">
+                    <label for="collegeTotalStudents">Total Students *</label>
+                    <input type="number" id="collegeTotalStudents" required min="0">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCollegeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="utils.js"></script>
+    <script src="colleges.js"></script>
+</body>
+</html>
+

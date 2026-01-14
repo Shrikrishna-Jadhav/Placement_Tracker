@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Tracker - Job Roles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Navbar -->
+        <nav class="mobile-navbar">
+            <div class="mobile-navbar-header">
+                <div class="mobile-navbar-title">🎯 Placement Tracker</div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <a href="index.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="mobile-nav-item active">
+                    <span class="mobile-nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Placement Tracker</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <span class="nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="nav-item">
+                    <span class="nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="nav-item active">
+                    <span class="nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Job Roles</h1>
+                <div class="header-actions">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search job roles...">
+                    <button class="btn btn-primary" onclick="openJobRoleModal()">
+                        <span>➕</span> Add Job Role
+                    </button>
+                </div>
+            </header>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Role ID</th>
+                            <th>Title</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobRolesTableBody">
+                        <tr>
+                            <td colspan="2" class="loading-row">Loading job roles...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Job Role Modal -->
+    <div id="jobRoleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Job Role</h2>
+                <button class="modal-close" onclick="closeJobRoleModal()">&times;</button>
+            </div>
+            <form id="jobRoleForm" onsubmit="handleJobRoleSubmit(event)">
+                <div class="form-group">
+                    <label for="jobRoleTitle">Title *</label>
+                    <input type="text" id="jobRoleTitle" required placeholder="e.g., Software Engineer">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeJobRoleModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="utils.js"></script>
+    <script src="job-roles.js"></script>
+</body>
+</html>
+

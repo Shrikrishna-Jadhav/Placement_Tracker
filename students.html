@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Tracker - Students</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Navbar -->
+        <nav class="mobile-navbar">
+            <div class="mobile-navbar-header">
+                <div class="mobile-navbar-title">🎯 Placement Tracker</div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <a href="index.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="mobile-nav-item active">
+                    <span class="mobile-nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Placement Tracker</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="nav-item active">
+                    <span class="nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <span class="nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="nav-item">
+                    <span class="nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="nav-item">
+                    <span class="nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Students</h1>
+                <div class="header-actions">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search students...">
+                    <button class="btn btn-primary" onclick="openStudentModal()">
+                        <span>➕</span> Add Student
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterStudents('all')">All Students</button>
+                <button class="filter-tab" onclick="filterStudents('placed')">Placed</button>
+                <button class="filter-tab" onclick="filterStudents('unplaced')">Not Placed</button>
+            </div>
+
+            <!-- Placed Students Section -->
+            <div class="students-section" id="placedSection">
+                <h2 class="section-title">
+                    <span class="section-icon">✅</span>
+                    Placed Students (<span id="placedCount">0</span>)
+                </h2>
+                <div class="students-grid" id="placedStudentsGrid">
+                    <div class="loading-row">Loading placed students...</div>
+                </div>
+                <div id="placedPagination" class="pagination-container"></div>
+            </div>
+
+            <!-- Unplaced Students Section -->
+            <div class="students-section" id="unplacedSection">
+                <h2 class="section-title">
+                    <span class="section-icon">⏳</span>
+                    Not Placed Students (<span id="unplacedCount">0</span>)
+                </h2>
+                <div class="students-grid" id="unplacedStudentsGrid">
+                    <div class="loading-row">Loading unplaced students...</div>
+                </div>
+                <div id="unplacedPagination" class="pagination-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Student</h2>
+                <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+            </div>
+            <form id="studentForm" onsubmit="handleStudentSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentGender">Gender *</label>
+                        <select id="studentGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDOB">Date of Birth *</label>
+                        <input type="date" id="studentDOB" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="studentProfileImage">Profile Image URL</label>
+                    <input type="url" id="studentProfileImage">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentCollege">College ID *</label>
+                        <input type="text" id="studentCollege" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDepartment">Department *</label>
+                        <input type="text" id="studentDepartment" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentDegree">Degree *</label>
+                        <input type="text" id="studentDegree" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentGraduationYear">Graduation Year *</label>
+                        <input type="number" id="studentGraduationYear" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentCGPA">CGPA *</label>
+                        <input type="number" step="0.01" id="studentCGPA" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentBacklogs">Backlogs *</label>
+                        <input type="number" id="studentBacklogs" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="studentPlacementStatus">Placement Status *</label>
+                    <select id="studentPlacementStatus" required>
+                        <option value="Not Placed">Not Placed</option>
+                        <option value="Placed">Placed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeStudentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="utils.js"></script>
+    <script src="students.js"></script>
+</body>
+</html>
+

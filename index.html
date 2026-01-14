@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Tracker - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Navbar -->
+        <nav class="mobile-navbar">
+            <div class="mobile-navbar-header">
+                <div class="mobile-navbar-title">🎯 Placement Tracker</div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <a href="index.html" class="mobile-nav-item active">
+                    <span class="mobile-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="mobile-nav-item">
+                    <span class="mobile-nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Placement Tracker</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <span class="nav-icon">🏢</span>
+                    <span>Companies</span>
+                </a>
+                <a href="colleges.html" class="nav-item">
+                    <span class="nav-icon">🏛️</span>
+                    <span>Colleges</span>
+                </a>
+                <a href="job-roles.html" class="nav-item">
+                    <span class="nav-icon">💼</span>
+                    <span>Job Roles</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="refreshDashboard()">
+                        <span>🔄</span> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="studentsCount">-</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3 id="companiesCount">-</h3>
+                        <p>Total Companies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-info">
+                        <h3 id="collegesCount">-</h3>
+                        <p>Total Colleges</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💼</div>
+                    <div class="stat-info">
+                        <h3 id="jobRolesCount">-</h3>
+                        <p>Total Job Roles</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="content-section">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <a href="students.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <h3>Add Student</h3>
+                        <p>Register a new student</p>
+                    </a>
+                    <a href="companies.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <h3>Add Company</h3>
+                        <p>Register a new company</p>
+                    </a>
+                    <a href="colleges.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <h3>Add College</h3>
+                        <p>Register a new college</p>
+                    </a>
+                    <a href="job-roles.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <h3>Add Job Role</h3>
+                        <p>Create a new job role</p>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="utils.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
+
